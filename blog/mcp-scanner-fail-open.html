@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When SAFE Means Never Ran: A Fail-Open Bug in Cisco's MCP Scanner | Abdallah Abughallous</title>
+    <meta name="description" content="How a crashed analyzer in Cisco's open-source MCP Scanner was reported as SAFE, how I proved it, and how it was fixed in v4.8.5.">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050507;
+            --card-bg: rgba(22, 22, 26, 0.85);
+            --primary: #00f2ff;
+            --secondary: #39ff14;
+            --text: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            z-index: 9999;
+            pointer-events: none;
+            background-size: 100% 3px, 3px 100%;
+        }
+
+        .container { max-width: 850px; margin: auto; padding: 40px 20px; position: relative; z-index: 2; }
+
+        .back-link {
+            display: inline-block;
+            color: var(--secondary);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .back-link:hover { color: var(--primary); text-shadow: 0 0 5px var(--primary); }
+
+        .article-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .post-meta {
+            font-family: 'Fira Code', monospace;
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        h1 { font-size: 2.5rem; color: var(--primary); margin-top: 0; text-shadow: 0 0 10px var(--primary); line-height: 1.3; }
+        h2 { color: var(--primary); border-bottom: 1px dashed rgba(0, 242, 255, 0.2); padding-bottom: 8px; margin-top: 40px; }
+        h3 { color: var(--secondary); font-family: 'Fira Code', monospace; }
+
+        p, li { font-size: 1.05rem; color: #d0d0d0; }
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        a { color: var(--primary); }
+        a:hover { text-shadow: 0 0 5px var(--primary); }
+
+        pre {
+            background: rgba(10, 10, 14, 0.95);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid var(--secondary);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            color: #f8f8f2;
+        }
+
+        pre code { background: none; padding: 0; color: inherit; }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+        }
+        th, td { padding: 12px; border: 1px solid rgba(0, 242, 255, 0.1); }
+        th { background: rgba(0, 242, 255, 0.1); color: var(--primary); }
+        tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+        .tldr {
+            border: 1px dashed var(--primary);
+            background: #111;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .tldr p { margin: 0; }
+
+        .bad { color: #ff5f5f; }
+        .good { color: var(--secondary); }
+
+        .pipeline-box {
+            background: #111;
+            border: 1px dashed var(--primary);
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--primary);
+            overflow-x: auto;
+            white-space: pre;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 20px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            transition: 0.3s;
+            font-family: 'Fira Code', monospace;
+        }
+        .btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 10px var(--primary); }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid #222; font-size: 0.8rem; opacity: 0.6; margin-top: 60px; }
+
+        @media (max-width: 600px) {
+            .article-card { padding: 24px 16px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Back to main portfolio -->
+        <a href="../index.html" class="back-link">&lt;- // back to main portfolio</a>
+
+        <article class="article-card">
+            <div class="post-meta">[ DATE: 2026-12-14 ] | [ CATEGORY: AI SECURITY &amp; RESPONSIBLE DISCLOSURE ]</div>
+            <h1>When SAFE Means Never Ran: A Fail-Open Bug in Cisco's MCP Scanner</h1>
+
+            <div class="tldr">
+                <p><strong>TL;DR:</strong> Until version 4.8.5, Cisco's open-source <a href="https://github.com/cisco-ai-defense/mcp-scanner" target="_blank" rel="noopener">mcp-scanner</a> reported a scan as <code>completed</code> and <code>SAFE</code> even when one of its analyzers had crashed and checked nothing. I reported it to Cisco PSIRT on September 9, 2026, with a runnable proof of concept. The maintainers fixed it in <a href="https://github.com/cisco-ai-defense/mcp-scanner/pull/268" target="_blank" rel="noopener">PR #268</a>, merged October 2 and shipped in 4.8.5. Cisco classifies this kind of issue as a detection improvement rather than a vulnerability, so there is no CVE, and they cleared me to publish.</p>
+            </div>
+
+            <h2>Why a Scanner's Verdict Matters</h2>
+            <p>A security scanner is only as useful as the trust you can place in its "clean" result. mcp-scanner checks Model Context Protocol (MCP) servers, their tools, prompts, resources and instructions, using several analyzers: YARA rules, an API-based analyzer, an LLM analyzer and others.</p>
+            <p>Its static mode is documented as useful for CI/CD pipelines and offline scanning. In that setting nobody reads the logs; a pipeline reads <code>is_safe</code> or the per-analyzer <code>severity</code> and decides whether a server ships. So the question I asked was simple: <strong>what does the scanner report when one of its own analyzers fails?</strong></p>
+
+            <h2>How I Found It</h2>
+            <p>I started with error handling, not with exploits. Fail-open bugs hide in <code>except</code> blocks that swallow an error and let the program carry on as if nothing happened.</p>
+            <p>I used a small Python script that parses every file with the <code>ast</code> module and flags each <code>except</code> block that does none of these four things: re-raise, log a warning or error, increment an error counter, or record the error somewhere. On the repository it flagged 485 blocks. Most were noise: test fixtures, examples, and deliberately vulnerable sample servers used for evaluation.</p>
+            <p>Filtering down to the scanner's own code left a short list. The one that mattered was the pattern every analyzer call in <code>scanner.py</code> used: catch the exception, log it, and keep going.</p>
+
+            <h2>The Bug</h2>
+            <p>Before the fix, a crashed analyzer was indistinguishable from an analyzer that ran and found nothing. Each analyzer call in <code>Scanner._analyze_tool</code> (and its prompt, resource and instructions siblings) looked like this:</p>
+
+<pre><code class="language-python">if AnalyzerEnum.YARA in analyzers:
+    try:
+        yara_findings = await self._yara_analyzer.analyze(description, ctx)
+        all_findings.extend(yara_findings)
+    except Exception as e:
+        logger.error(f'YARA analysis failed on description: tool="{name}", error="{e}"')
+
+...
+all_analyzers = [a for a in analyzers if a != AnalyzerEnum.META] + custom_analyzer_names
+return ToolScanResult(tool_name=name, status="completed",
+                      analyzers=all_analyzers, findings=all_findings, ...)
+</code></pre>
+
+            <p>That produced four symptoms in the result:</p>
+            <ol>
+                <li><code>status</code> was always <code>"completed"</code>, even after an analyzer raised.</li>
+                <li><code>analyzers</code> listed every analyzer that was requested, not the ones that succeeded. The same function already tracked success correctly for custom analyzers, but not for the built-in ones.</li>
+                <li><code>is_safe</code> was defined in <code>result.py</code> as <code>len(self.findings) == 0</code>, so no findings meant safe, whatever the reason.</li>
+                <li><code>format_results_as_json()</code> hardcoded <code>["API", "YARA", "LLM"]</code> and wrote <code>{"severity": "SAFE", "total_findings": 0}</code> for any of them without findings, including one that never ran.</li>
+            </ol>
+            <p>The practical effect: an MCP tool whose content happens to crash one analyzer is reported exactly like a tool that analyzer cleared. The error did reach the log, but the result object, which is what a pipeline or API consumer acts on, carried no trace of it.</p>
+
+            <h2>Proving It</h2>
+            <p>I did not need a real YARA crash to prove the reporting bug, and hunting for one would have mixed two questions. The proof of concept swaps the scanner's YARA analyzer for a stand-in that always raises, then scans a fake tool in memory. No network, no live MCP server, fully repeatable.</p>
+
+<pre><code class="language-python">class AlwaysCrashesAnalyzer:
+    name = "YARA"
+    async def analyze(self, content, context=None):
+        raise RuntimeError("Simulated crash")
+
+scanner = Scanner(config)
+scanner._yara_analyzer = AlwaysCrashesAnalyzer()
+result = await scanner._analyze_tool(fake_tool,
+                                     analyzers=[AnalyzerEnum.API, AnalyzerEnum.YARA])
+</code></pre>
+
+            <p>Run against the code on September 9, 2026, it printed:</p>
+
+<pre><code>status:    'completed'
+is_safe:   True
+analyzers: [&lt;AnalyzerEnum.API: 'api'&gt;, &lt;AnalyzerEnum.YARA: 'yara'&gt;]
+findings:  []
+
+"api_analyzer":  {"severity": "SAFE", "total_findings": 0}
+"yara_analyzer": {"severity": "SAFE", "total_findings": 0}
+</code></pre>
+
+            <p>One detail made the case stronger than planned. My test machine could not reach the placeholder API endpoint, so the API analyzer failed too, with a DNS error I had not engineered. It was reported as <code>SAFE</code> in exactly the same way, which showed the bug was in the shared result handling, not in one analyzer.</p>
+
+            <h2>Disclosure Timeline</h2>
+            <p>From report to merged fix took <strong>23 days</strong>. GitHub private vulnerability reporting was not enabled on the repository, so I used the fallback contact in its <code>SECURITY.md</code>, oss-security@cisco.com.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date (2026)</th>
+                        <th>Event</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dec 14</td>
+                        <td>Cisco PSIRT confirms the classification and clears publication; I verify the fix on the latest <code>main</code></td>
+                    </tr>
+                    <tr>
+                        <td>Oct 29</td>
+                        <td>Cisco PSIRT confirms the fix is released</td>
+                    </tr>
+                    <tr>
+                        <td>Oct 2</td>
+                        <td><a href="https://github.com/cisco-ai-defense/mcp-scanner/pull/268" target="_blank" rel="noopener">PR #268</a> "report analyzer failures as incomplete scans" merged; tagged 4.8.5</td>
+                    </tr>
+                    <tr>
+                        <td>Sep 21</td>
+                        <td>PSIRT forwards the PoC to the maintainers</td>
+                    </tr>
+                    <tr>
+                        <td>Sep 9</td>
+                        <td>Report and runnable PoC sent to Cisco</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>The Fix, Verified</h2>
+            <p>The same PoC, same two failing analyzers, run on December 14 against the current <code>main</code> (version 4.8.8), now reports the scan as failed and unknown instead of safe. The fix records each analyzer failure, lists only analyzers that completed, returns <code>partial</code> or <code>failed</code> status, sets <code>is_safe</code> to <code>null</code> when coverage is incomplete, and drops the hardcoded analyzer list from the JSON output.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Before (Sep 9)</th>
+                        <th>After (4.8.8)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>status</td>
+                        <td class="bad">completed</td>
+                        <td class="good">failed</td>
+                    </tr>
+                    <tr>
+                        <td>is_safe</td>
+                        <td class="bad">True</td>
+                        <td class="good">None</td>
+                    </tr>
+                    <tr>
+                        <td>analyzers</td>
+                        <td class="bad">API and YARA listed</td>
+                        <td class="good">empty</td>
+                    </tr>
+                    <tr>
+                        <td>YARA in JSON</td>
+                        <td class="bad">SAFE, 0 findings</td>
+                        <td class="good">UNKNOWN, status: error</td>
+                    </tr>
+                    <tr>
+                        <td>Failure reason</td>
+                        <td class="bad">log only</td>
+                        <td class="good">analyzer_errors in the result</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>The error messages in the result are also sanitized now, for example <code>RuntimeError during analysis</code>, so exception text that could carry URLs or headers no longer leaks into reports.</p>
+
+            <h2>Detection Gap or Vulnerability?</h2>
+            <p>Cisco classifies this as a detection improvement, not a vulnerability, so no CVE was assigned. I think that is a defensible line, and it taught me more than a CVE would have.</p>
+            <p>The bug made the scanner miss things and say they were fine. It did not let a malicious input run code on the machine doing the scanning, read files outside the scan root, or leak credentials. For a detection tool, vendors usually reserve the word vulnerability for that second category: the scanner itself being compromised.</p>
+            <p>So if you research security tools and want CVEs, aim at the tool's own attack surface: parsers that execute or deserialize input, path handling, symlink escapes, network calls it makes on the user's behalf, and secrets it holds. Bugs that make a tool miss a detection still deserve fixing and reporting, but expect them to land as fixes and credit rather than advisories.</p>
+
+            <h2>Lessons</h2>
+            <h3>// If you build a security tool</h3>
+            <ul>
+                <li>Treat "no findings" and "no coverage" as different results. A verdict of safe should mean every requested check ran.</li>
+                <li>Record which checks completed, not which were requested, and carry failures in the result object, not only in the log.</li>
+                <li>Never hardcode the list of checks in a report; build it from what actually ran.</li>
+                <li>When a control fails, fail closed: unknown, not safe.</li>
+            </ul>
+            <h3>// If you consume one in CI</h3>
+            <ul>
+                <li>Upgrade mcp-scanner to 4.8.5 or later.</li>
+                <li>Treat <code>is_safe: null</code> and <code>status: partial</code> or <code>failed</code> as a failed gate, not a pass.</li>
+                <li>Check that the analyzers you configured actually appear in each result.</li>
+            </ul>
+            <h3>// If you hunt bugs</h3>
+            <ul>
+                <li>Grep the error handling. Swallowed exceptions in a security control are a reliable place to look.</li>
+                <li>Separate the question you are proving. A stand-in that always fails proves the reporting bug cleanly, without needing a second bug to trigger it.</li>
+                <li>Know how the vendor classifies issues before you plan around a CVE.</li>
+            </ul>
+
+            <h2>Disclosure Note</h2>
+            <p>This post is published with Cisco PSIRT's agreement, after the fix shipped. A second, separate report I sent about the same project is still being worked on, so I am not sharing any details of it until it is resolved.</p>
+            <p>Thanks to the Cisco PSIRT team for routing the report quickly and keeping me updated, and to the mcp-scanner maintainers for a fix that went further than the report asked, including sanitized error messages and documentation for the new <code>partial</code> and <code>null</code> states.</p>
+
+            <a href="https://github.com/cisco-ai-defense/mcp-scanner/pull/268" class="btn" target="_blank" rel="noopener">View the fix: PR #268 -&gt;</a>
+        </article>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Abdallah Abughallous | Cyber Security Portfolio</p>
+    </footer>
+
+</body>
+</html>
