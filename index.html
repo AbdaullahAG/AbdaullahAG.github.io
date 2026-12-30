@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdallah Abughallous | AI Security Engineer &amp; Researcher</title>
+<meta name="description" content="Abdallah Abughallous builds and tests defenses for LLM and agent systems. IEEE-published author of SemGuard, OWASP Amman Chapter Leader and OWASP GenAI Security Project Section Lead.">
+<meta property="og:title" content="Abdallah Abughallous | AI Security Engineer &amp; Researcher">
+<meta property="og:description" content="Abdallah Abughallous builds and tests defenses for LLM and agent systems. IEEE-published author of SemGuard, OWASP Amman Chapter Leader and OWASP GenAI Security Project Section Lead.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://abdaullahag.github.io/">
+<meta property="og:image" content="https://abdaullahag.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Abdallah Abughallous, AI Security Engineer &amp; Researcher">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://abdaullahag.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Abdallah Abughallous", "jobTitle": "AI Security Engineer & Researcher", "description": "Abdallah Abughallous builds and tests defenses for LLM and agent systems. IEEE-published author of SemGuard, OWASP Amman Chapter Leader and OWASP GenAI Security Project Section Lead.", "url": "https://abdaullahag.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "World Islamic Sciences and Education University"}, "sameAs": ["https://github.com/AbdaullahAG", "https://linkedin.com/in/abdallahabughallous", "https://scholar.google.com/citations?user=bECChWcAAAAJ", "https://orcid.org/0009-0001-9492-4735", "https://medium.com/@abdallah-abughallous", "https://dev.to/abdallahag"]}}</script>
+<style>
+:root{--bg:#0A0F1C;--panel:#101831;--line:#1F2B4A;--tx:#D5DFF5;--mut:#8391AE;--ac:#5CE1E6;--am:#FFB454;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F5F7FB;--panel:#fff;--line:#D5DCEB;--tx:#14203A;--mut:#55637F;--ac:#0A7C86;--am:#9A5800;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1.02rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--ac);text-underline-offset:3px}a:hover{color:var(--am)}
+:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+h1,h2,h3{font-family:"Chakra Petch","IBM Plex Sans",sans-serif;margin:0;line-height:1.15}
+code,.term,.hash,.tags{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+.wrap{display:grid;grid-template-columns:220px minmax(0,760px);gap:64px;max-width:1100px;margin:0 auto;padding:0 24px}
+.rail{position:sticky;top:0;height:100vh;padding:40px 0;display:flex;flex-direction:column;justify-content:space-between}
+.rail ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.rail a{display:flex;flex-direction:column;position:relative;padding:5px 0;color:var(--mut);text-decoration:none;font-size:.92rem}
+.rail a::before{content:"";position:absolute;left:-18px;top:13px;width:7px;height:7px;background:var(--bg);border:1px solid var(--mut)}
+.rail a code{font-size:.66rem;color:var(--mut);opacity:.7}
+.rail a.on{color:var(--tx)}.rail a.on::before{background:var(--ac);border-color:var(--ac)}
+.rail button{font:inherit;font-size:.82rem;background:none;color:var(--ac);border:1px solid var(--line);padding:8px 12px;cursor:pointer;text-align:left}
+.rail button:hover{border-color:var(--ac)}
+#status{display:block;margin-top:8px;font-size:.72rem;color:var(--mut);font-family:"IBM Plex Mono",monospace;min-height:1.2em}
+main{padding:40px 0 80px}
+section{padding:44px 0 8px;border-top:1px solid var(--line)}
+section:first-child{border-top:0}
+section>header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+h2{font-size:1.7rem;font-weight:700}
+.hash{font-size:.68rem;color:var(--mut)}.hash.ok{color:var(--ac)}
+.hero{padding-top:20px}
+h1{font-size:clamp(2.4rem,6vw,3.7rem);font-weight:700;letter-spacing:-.01em}
+.role{font-family:"Chakra Petch",sans-serif;font-size:1.2rem;color:var(--ac);margin:10px 0 26px}
+.term{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ac);padding:18px 20px;font-size:.84rem;line-height:1.9;overflow-x:auto;margin:0}
+.term span{display:block;white-space:nowrap}.term i{color:var(--ac);font-style:normal}.term b{color:var(--am);font-weight:400}
+.term span{opacity:0;animation:ln .01s forwards;animation-delay:calc(var(--i)*.55s + .2s)}
+@keyframes ln{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.term span{opacity:1;animation:none}html{scroll-behavior:auto}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0}
+.cta a{padding:10px 18px;border:1px solid var(--ac);text-decoration:none;font-weight:600}
+.cta a:first-child{background:var(--ac);color:var(--bg)}
+.pubs{padding-left:1.2rem}.pubs li{margin-bottom:14px}.pubs span{display:block;font-size:.84rem;color:var(--mut)}
+.note{color:var(--mut);font-size:.92rem}
+.proj{border-left:2px solid var(--line);padding:2px 0 2px 20px;margin:0 0 26px}
+.proj:hover{border-left-color:var(--ac)}
+.proj h3{font-size:1.25rem;margin-bottom:6px}.proj p{margin:0 0 6px}
+.tags{font-size:.76rem;color:var(--am)}.links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}
+.more{list-style:none;padding:0;margin:8px 0 0;columns:2;column-gap:32px;font-size:.92rem}
+.more li{break-inside:avoid;margin-bottom:8px}.more span{display:block;font-size:.8rem;color:var(--mut)}
+.posts{list-style:none;padding:0}.posts li{margin-bottom:18px}.posts time{display:block;font:.74rem "IBM Plex Mono",monospace;color:var(--mut)}
+.posts p{margin:2px 0 0;color:var(--mut);font-size:.92rem}
+.oss{padding-left:1.1rem}.oss li{margin-bottom:8px}.oss em{font-style:normal;font-size:.78rem;color:var(--bg);background:var(--ac);padding:1px 7px;margin:0 6px}
+.job{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-bottom:26px}
+.when{font:.78rem "IBM Plex Mono",monospace;color:var(--mut);padding-top:5px}
+.job h3{font-size:1.1rem}.org{margin:2px 0 6px;color:var(--ac);font-size:.92rem}.job p{margin:0 0 6px}
+.skills{margin:0}.skills dt{font-family:"Chakra Petch",sans-serif;font-weight:600;margin-top:16px}.skills dd{margin:3px 0 0;color:var(--mut)}
+.big{font:600 clamp(1.1rem,3vw,1.5rem) "Chakra Petch",sans-serif}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem}
+@media(max-width:900px){
+.wrap{display:block;padding:0 18px}
+.rail{position:sticky;top:0;z-index:5;height:auto;padding:0;background:var(--bg);border-bottom:1px solid var(--line)}
+.rail ol{display:flex;gap:18px;overflow-x:auto;border:0;padding:12px 0}.rail a{white-space:nowrap;padding:0}.rail a::before,.rail a code{display:none}
+.rail .tools{display:none}
+.term span{white-space:normal}.job{grid-template-columns:1fr;gap:2px}.more{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="rail" aria-label="Sections"><ol><li><a href="#top" data-for="top">Genesis<code></code></a></li><li><a href="#about" data-for="about">About<code></code></a></li><li><a href="#publications" data-for="publications">Publications<code></code></a></li><li><a href="#projects" data-for="projects">Projects<code></code></a></li><li><a href="#writing" data-for="writing">Writing<code></code></a></li><li><a href="#opensource" data-for="opensource">Open source<code></code></a></li><li><a href="#experience" data-for="experience">Experience<code></code></a></li><li><a href="#skills" data-for="skills">Skills<code></code></a></li><li><a href="#credentials" data-for="credentials">Credentials<code></code></a></li><li><a href="#contact" data-for="contact">Contact<code></code></a></li></ol>
+<div class="tools"><button id="verify" type="button">Verify the chain</button><span id="status" role="status"></span></div></nav>
+<main>
+<section id="top" class="hero" data-block="Genesis"><header><code class="hash" aria-hidden="true"></code></header>
+<h1>Abdallah Abughallous</h1>
+<p class="role">AI Security Engineer &amp; Researcher</p>
+<pre class="term" aria-label="Summary"><span style="--i:0"><i>$</i> whoami<br><b>abdallah abughallous · amman, jordan</b></span><span style="--i:1"><i>$</i> focus<br><b>llm security · agent identity and scope · application security</b></span><span style="--i:2"><i>$</i> papers<br><b>1 IEEE (AEECT 2026) + 2 preprints · SemGuard 0.989 F1</b></span><span style="--i:3"><i>$</i> git merged<br><b>Microsoft PyRIT · Google Research · OWASP</b></span><span style="--i:4"><i>$</i> owasp<br><b>amman chapter leader · genai security project section lead</b></span></pre>
+<p class="cta"><a href="#projects">See projects</a><a href="#publications">Read the papers</a><a href="#contact">Get in touch</a></p></section>
+<section id="about" data-block="About"><header><h2>About</h2><code class="hash" aria-hidden="true"></code></header>
+<p>I build and test defenses for LLM and agent systems: how they get attacked, and what stops it. My IEEE paper, SemGuard, reached 0.989 mean F1 on a validated Arabic prompt-attack dataset. My Red/Blue agent lab, where agents attack an app, patch it and test it again, led to the Traceable Autonomy preprint.</p>
+<p>I lead the OWASP Amman Chapter and a section of the OWASP Agentic Identity Maturity Model, and I have merged contributions in Microsoft PyRIT, Google Research and several OWASP projects. I trained in Red Team, Blue Team and GRC at Jordan’s National Cyber Security Center. I am open to AI security, security engineering and AppSec roles.</p>
+</section><section id="publications" data-block="Publications"><header><h2>Publications</h2><code class="hash" aria-hidden="true"></code></header><ol class="pubs"><li><a href="https://doi.org/10.1109/AEECT69724.2026.11657880" target="_blank" rel="noopener">SemGuard: A Triple-Anchor Semantic Security Gateway for Multilingual Prompt Attack Detection in Large Language Models</a><span>IEEE AEECT 2026 · DOI 10.1109/AEECT69724.2026.11657880</span></li><li><a href="https://doi.org/10.5281/zenodo.22302105" target="_blank" rel="noopener">Impersonation Ambiguity as a Security Signal: A Quantitative Framework for Role-Play vs. Malicious Impersonation Detection in LLMs</a><span>Preprint, Zenodo · DOI 10.5281/zenodo.22302105</span></li><li><a href="https://doi.org/10.5281/zenodo.22847266" target="_blank" rel="noopener">Traceable Autonomy: Identity, Scope Enforcement, and Containment in a Closed-Loop Red/Blue Agent Pipeline</a><span>Preprint, Zenodo · DOI 10.5281/zenodo.22847266</span></li></ol><p class="note">All papers on <a href="https://scholar.google.com/citations?user=bECChWcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. Traceable Autonomy is also on <a href="https://www.researchgate.net/publication/414503132_Traceable_Autonomy_Identity_Scope_Enforcement_and_Containment_in_a_Closed-Loop_RedBlue_Agent_Pipeline" target="_blank" rel="noopener">ResearchGate</a>.</p></section><section id="projects" data-block="Projects"><header><h2>Projects</h2><code class="hash" aria-hidden="true"></code></header>
+<article class="proj"><h3>SemGuard</h3><p>A security gateway for LLMs that detects prompt attacks in Arabic, Arabizi and English and explains each decision. The first documented gateway for that mix of languages. 0.989 mean F1 and 0.991 recall on a validated 807-sample Arabic dataset (Fleiss’ κ = 0.839).</p><p class="tags">Python · NLP · evaluation</p><p class="links"><a href="https://github.com/AbdaullahAG/SemGuard" target="_blank" rel="noopener">GitHub</a> <a href="https://doi.org/10.1109/AEECT69724.2026.11657880" target="_blank" rel="noopener">IEEE paper</a> <a href="https://huggingface.co/datasets/AG-31625874/SemGuard-Dataset" target="_blank" rel="noopener">Dataset</a> <a href="blog/Jailbreaking.html">Article (Arabic)</a></p></article>
+<article class="proj"><h3>Autonomous AI Red/Blue Security Lab</h3><p>Red and Blue agents run real attacks (nmap, sqlmap) on a vulnerable app, patch the code and test it again without human input. Each agent has its own identity and scope, and every action goes into a hash-chained log. In 10 full runs, 7 patches passed validation and the kill-switch stopped the other 3.</p><p class="tags">Python · Azure AI Foundry · multi-agent systems</p><p class="links"><a href="https://github.com/AbdaullahAG/autonomous-ai-red-blue-lab" target="_blank" rel="noopener">GitHub</a> <a href="blog/ai-red-blue-lab.html">Write-up</a> <a href="https://doi.org/10.5281/zenodo.22847266" target="_blank" rel="noopener">Preprint</a></p></article>
+<article class="proj"><h3>ThreatLens</h3><p>A command-line tool that checks IPs, domains, hashes and CVEs across threat-intelligence sources such as VirusTotal, Shodan and AbuseIPDB, with Excel, JSON and CSV output. Listed in Awesome OSINT.</p><p class="tags">Python · REST APIs · threat intelligence</p><p class="links"><a href="https://github.com/AbdaullahAG/ThreatLens" target="_blank" rel="noopener">GitHub</a> <a href="https://github.com/jivoi/awesome-osint/pull/1039" target="_blank" rel="noopener">Awesome OSINT</a></p></article>
+<article class="proj"><h3>Rased</h3><p>A dashcam app that detects potholes on the phone and reports them with a photo and GPS. I own the project and did the AI work in a team of three, training and exporting the YOLO model. 6th of 350 teams at the Crown Prince Award (CPAGA).</p><p class="tags">YOLO · TensorFlow Lite · Flutter</p><p class="links"><a href="https://github.com/ahmadali9250/Rased" target="_blank" rel="noopener">GitHub</a></p></article>
+<ul class="more"><li><a href="https://github.com/AbdaullahAG/Trustguard_AI" target="_blank" rel="noopener">TrustGuard AI</a><span>six agents that review privacy policies; Microsoft Agents League Hackathon 2026</span></li><li><a href="https://github.com/AbdaullahAG/tawfeer-llm" target="_blank" rel="noopener">tawfeer-llm</a><span>Python package that cuts token costs for Arabic text</span></li><li><a href="https://github.com/AbdaullahAG/OpenTrace" target="_blank" rel="noopener">OpenTrace</a><span>local desktop app that shows how YouTube or TikTok shapes your feed</span></li><li><a href="https://github.com/AbdaullahAG/red-blue-team-lab" target="_blank" rel="noopener">NCSC Red/Blue Team lab</a><span>capstone on 3 VMs with Splunk detections</span></li><li><a href="https://github.com/AbdaullahAG/Intrusion-Detection-System-IDS-/tree/main/Snort3" target="_blank" rel="noopener">Snort 3 IDS</a><span>detection rules and lab setup</span></li><li><a href="https://github.com/AbdaullahAG/Intrusion-Prevention-System-IPS-" target="_blank" rel="noopener">Snort 3 IPS</a><span>prevention rules and testing</span></li><li><a href="https://github.com/AbdaullahAG/Packet-Tracer-Project-CCNA-Labs-" target="_blank" rel="noopener">CCNA Packet Tracer labs</a><span>routing, switching and VLANs</span></li><li><a href="https://github.com/AbdaullahAG/Smart-Campus-System" target="_blank" rel="noopener">Smart Campus System</a><span>university systems project</span></li></ul>
+</section><section id="writing" data-block="Writing"><header><h2>Writing</h2><code class="hash" aria-hidden="true"></code></header><ul class="posts"><li><time>2026-12-14</time><a href="blog/mcp-scanner-fail-open.html" lang="en">When SAFE Means Never Ran</a><p>A fail-open bug in Cisco’s MCP Scanner: a scan that never ran can still report SAFE.</p></li><li><time>2026-07-04</time><a href="blog/TrustG.html" lang="en">TrustGuard AI: Multi-Agent Privacy Policy Analyzer</a><p>How six agents read a privacy policy the way a regulator would.</p></li><li><time>2026-06-20</time><a href="blog/ai-red-blue-lab.html" lang="en">When AI Attacks Itself</a><p>Two agents attack, patch and re-test a vulnerable app in under two minutes.</p></li><li><time>2026-05-30</time><a href="blog/Jailbreaking.html" lang="ar" dir="rtl">سلسلة SemGuard (1): تفكيك هجمات كسر الحماية</a><p lang="ar" dir="rtl">كيف يتلاعب المهاجمون بالنماذج اللغوية، ولماذا تفشل الحلول التقليدية في صدها.</p></li><li><time>2026-05-24</time><a href="blog/phishguard-article.html" lang="en">A Phishing Detector Using Only Classical Algorithms</a><p>PhishGuard: no machine learning, no training data, no internet connection.</p></li></ul></section><section id="opensource" data-block="Open source"><header><h2>Open source</h2><code class="hash" aria-hidden="true"></code></header>
+<ul class="oss"><li><b>Microsoft PyRIT</b> <em>Merged</em> <a href="https://github.com/microsoft/PyRIT/pull/5223" target="_blank" rel="noopener">Stopped agent discovery from sending credentials to a host named by a remote agent card</a></li><li><b>Microsoft PyRIT</b> <em>Merged</em> <a href="https://github.com/microsoft/PyRIT/pull/2468" target="_blank" rel="noopener">Added a loader for the SemGuard Arabic security dataset</a></li><li><b>Google Research PaperOrchestra</b> <em>Merged</em> <a href="https://github.com/google-research/paper-orchestra/pull/75" target="_blank" rel="noopener">Stopped an API key from being printed to stdout</a></li><li><b>OWASP Cheat Sheet Series</b> <em>Merged</em> <a href="https://github.com/OWASP/CheatSheetSeries/pull/2898" target="_blank" rel="noopener">Multilingual and cross-script attacks in the prompt injection cheat sheet</a></li><li><b>OWASP CVE Lite CLI</b> <em>Merged</em> <a href="https://github.com/OWASP/cve-lite-cli/pull/1093" target="_blank" rel="noopener">Moved SBOM output from CycloneDX 1.4 to 1.6</a></li><li><b>OWASP FIASSE</b> <em>Merged</em> <a href="https://github.com/OWASP/FIASSE/pull/30" target="_blank" rel="noopener">Secure-coding examples, with and without each attribute</a></li><li><b>OWASP SecOpsTM</b> <em>Merged</em> <a href="https://github.com/ellipse2v/SecOpsTM/pull/69" target="_blank" rel="noopener">Example threat model for an LLM and RAG application</a></li><li><b>OWASP Top 10 for AI Data Center Security Risks</b> <em>Merged</em> <a href="https://github.com/OWASP/OWASP-Top-10-Neocloud-and-AI-Data-Center-Security-Risks/pull/11" target="_blank" rel="noopener">Physical access control systems in risk 06</a></li></ul>
+<p>Under review: <a href="https://github.com/NVIDIA/garak/pull/1988" target="_blank" rel="noopener">NVIDIA garak</a>, <a href="https://github.com/secdev/scapy/pull/5208" target="_blank" rel="noopener">Scapy</a> and <a href="https://github.com/tink-crypto/tink-py/pull/108" target="_blank" rel="noopener">Google Tink (Python)</a>. I also reported bugs in <a href="https://github.com/cisco-ai-defense/mcp-scanner/issues/401" target="_blank" rel="noopener">Cisco’s AI Defense scanners</a> and <a href="https://github.com/tink-crypto/tink-go/issues/67" target="_blank" rel="noopener">Google Tink (Go)</a>, and proposed AI-agent requirements for the <a href="https://github.com/OWASP/browser-security-project/issues/1" target="_blank" rel="noopener">OWASP Browser Security Project</a>.</p>
+</section><section id="experience" data-block="Experience"><header><h2>Experience</h2><code class="hash" aria-hidden="true"></code></header>
+<article class="job"><div class="when">Dec 2026 – now</div><div><h3>AI &amp; Cybersecurity Trainer (contract)</h3><p class="org">SHAI for AI</p><p>Teach the AI &amp; Cybersecurity course: securing AI systems, and using AI in cybersecurity work.</p></div></article>
+<article class="job"><div class="when">Dec 2026 – now</div><div><h3>AI &amp; AI Security Trainer (contract)</h3><p class="org">Green Circle Cybersecurity</p><p>Contracted to deliver training in AI and AI security, with courses starting in 2027.</p></div></article>
+<article class="job"><div class="when">Oct 2026 – now</div><div><h3>Chapter Leader</h3><p class="org">OWASP Amman Chapter</p><p>Reactivated the chapter and organized 7 meetups; the first three drew 250, 150 and 75 people. I spoke at three of them, on open source, first steps in cybersecurity, zero trust for AI, and AI deployment. All events are free.</p></div></article>
+<article class="job"><div class="when">Sep 2026 – now</div><div><h3>Section Lead &amp; Co-Author, Agentic Identity Maturity Model</h3><p class="org">OWASP GenAI Security Project</p><p>Lead a team of 4 writing Section 14 (Worked Examples): multi-agent delegation risk, agent scope enforcement, agent floor scoring and incident post-mortems. Also contribute to Section 13, the Open Scoring Tool. The document is under review.</p></div></article>
+<article class="job"><div class="when">Mar – May 2026</div><div><h3>Cybersecurity Trainee</h3><p class="org">National Cyber Security Center (NCSC), Jordan</p><p>200-hour Masar program with more than 30 labs across Red Team, Blue Team and GRC: black-box penetration tests in realistic scenarios (SQL injection, XSS, command injection, file upload to remote code execution), Splunk detections, disk, network and memory forensics, and malware analysis with YARA. The capstone was a full Red/Blue lab on 3 VMs.</p></div></article>
+<article class="job"><div class="when">May 2025 – Apr 2026</div><div><h3>Application Security &amp; Game Developer</h3><p class="org">Shafaq Game Dev Team</p><p>Security lead on 3 engine-based games: set secure coding practices and applied them throughout development. Also built environments in Unreal Engine.</p></div></article>
+<article class="job"><div class="when"></div><div><h3>Volunteering</h3><p class="org">IEEE</p><p>Program Committee Member at the IEEE WISE Student Branch, IJSPC 2026 Ambassador, and Proctor and Proctor Ambassador for IEEEXtreme 2026. Designed and taught a game-development workshop for students, rated 4.75 out of 5.</p></div></article>
+</section><section id="skills" data-block="Skills"><header><h2>Skills</h2><code class="hash" aria-hidden="true"></code></header>
+<dl class="skills"><dt>AI security</dt><dd>LLM security · prompt injection detection · LLM red teaming · agent identity and scope enforcement · multi-agent systems · RAG · LangChain · Azure AI Foundry</dd><dt>Application &amp; offensive security</dt><dd>Secure coding · penetration testing · vulnerability assessment · SQL injection, XSS, command injection · Nmap · Metasploit · SBOM (CycloneDX)</dd><dt>Blue team</dt><dd>Splunk SIEM · SOC analysis · incident response · Snort 3 (IDS/IPS) · MITRE ATT&amp;CK · digital forensics · malware analysis · Wireshark · YARA · threat intelligence · NIST CSF · ISO 27001</dd><dt>Software &amp; cloud</dt><dd>Python · Go · Java · Bash · SQL · FastAPI · Flask · REST APIs · Git · CI · Linux · Azure · Oracle Cloud · TCP/IP</dd></dl>
+</section><section id="credentials" data-block="Credentials"><header><h2>Credentials</h2><code class="hash" aria-hidden="true"></code></header><dl class="skills"><dt>Education</dt><dd>B.Sc. Computer Network Systems, World Islamic Sciences and Education University (WISE), Jordan, 2022 – 2026</dd>
+<dt>Certifications</dt><dd>Oracle Cloud Infrastructure 2025: AI Foundations Associate, Foundations Associate, Architect Associate · Fortinet FCF and FCA (2026) · Cybersecurity Defense Analyst Pathway (CDAP) · Cisco CCNA (curriculum completed) · Aspire Leaders Program (2026) · in preparation: Microsoft SC-200 and SC-500</dd>
+<dt>Honors</dt><dd>1st Place, AI Track, and Best Paper Ambassador Award for SemGuard at IJSPC 2026, the IEEE Jordan Section research paper competition · 6th of 350 teams, Crown Prince Award (CPAGA) · Top 1% on TryHackMe · Finalist, IEEE CTF 2025 · National Finalist, Huawei ICT Competition · Top 60 of 300+ finalists, AAU AI &amp; Robotics</dd>
+<dt>Languages</dt><dd>Arabic (native) · English (full professional) · Spanish (elementary)</dd></dl></section><section id="contact" data-block="Contact"><header><h2>Contact</h2><code class="hash" aria-hidden="true"></code></header><p>Hiring for AI security, security engineering or AppSec, or want to speak at an OWASP Amman meetup? Write to me.</p><p class="big"><a href="mailto:abdallah.m.abughallous@gmail.com">abdallah.m.abughallous@gmail.com</a></p><p class="links"><a href="https://linkedin.com/in/abdallahabughallous" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/AbdaullahAG" target="_blank" rel="noopener">GitHub</a> <a href="https://medium.com/@abdallah-abughallous" target="_blank" rel="noopener">Medium</a> <a href="https://dev.to/abdallahag" target="_blank" rel="noopener">dev.to</a> <a href="https://scholar.google.com/citations?user=bECChWcAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p></section>
+<footer>Every section on this page is hashed together with the one before it, the same idea as the hash-chained audit log in <a href="#publications">Traceable Autonomy</a>. © 2026 Abdallah Abughallous</footer>
+</main>
+</div>
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const blocks=$$('[data-block]'),st=document.getElementById('status');
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const body=el=>{const c=el.cloneNode(true);$$('.hash',c).forEach(n=>n.remove());return el.dataset.block+c.textContent.replace(/\s+/g,' ').trim()};
+async function build(verify){let prev='0'.repeat(64),n=0;
+ for(const el of blocks){const h=await sha(prev+body(el));
+  const tag=el.querySelector('.hash'),rail=document.querySelector('[data-for="'+(el.id)+'"] code');
+  tag.textContent=prev.slice(0,8)+' → '+h.slice(0,8);if(rail)rail.textContent=h.slice(0,8);
+  if(verify){tag.classList.add('ok');await new Promise(r=>setTimeout(r,140))}
+  prev=h;n++}
+ return{n,head:prev}}
+if(window.crypto&&crypto.subtle){build(false);
+ document.getElementById('verify').addEventListener('click',async()=>{
+  $$('.hash').forEach(h=>h.classList.remove('ok'));st.textContent='verifying…';
+  const r=await build(true);st.textContent='chain intact · '+r.n+' blocks · head '+r.head.slice(0,12)})}
+else document.querySelector('.tools').hidden=true;
+const links=$$('.rail a[data-for]');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.for===e.target.id))}}),{rootMargin:'-30% 0px -60% 0px'});
+blocks.forEach(b=>io.observe(b));
+</script>
+</body>
+</html>
