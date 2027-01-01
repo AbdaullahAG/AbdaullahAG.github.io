@@ -25,7 +25,7 @@ I build security tools and research how AI systems get attacked, where applicati
 
 - [**SemGuard**](https://github.com/AbdaullahAG/SemGuard): the first multilingual (Arabic, Arabizi, English) LLM security gateway.
 - [**Autonomous AI Red/Blue Lab**](https://github.com/AbdaullahAG/autonomous-ai-red-blue-lab): agents attack, patch and re-verify under SPIFFE-style identities and hash-chained logs.
-- [**ThreatLens**](https://github.com/AbdaullahAG/ThreatLens): threat-intelligence CLI over 6 free APIs, listed in Awesome OSINT.
+- [**ThreatLens**](https://github.com/AbdaullahAG/ThreatLens): threat-intelligence CLI over 8 sources, listed in Awesome OSINT.
 - [**TrustGuard AI**](https://github.com/AbdaullahAG/Trustguard_AI): six-agent privacy policy analyzer for Microsoft's Agents League Hackathon.
 - [**tawfeer-llm**](https://github.com/AbdaullahAG/tawfeer-llm): Arabic text normalizer that reports measured LLM token and cost savings.
 
